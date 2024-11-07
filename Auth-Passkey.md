@@ -58,11 +58,70 @@ Signup and passkey creation happens at the normal web frontend of the site. We a
 1. The mail app has the IMAP server and username configured. We assume that username == email address.
 2. Mail app opens connection to IMAP server and starts login using the SASL `passkey` mechanism:
 ```
+S: * OK ACME IMAP Server v1.23 is ready
 C: 22 CAPABILITIES
-S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY
+S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY AUTH=REMEMBERME
 C: 23 AUTHENTICATE PASSKEY you@example.com
 S: AEC6576576557=== (passkey challenge)
 C: EAB675757GJvYgB== (passkey response)
 S: 23 OK AUTHENTICATE completed
 ```
 3. During the SASL exchange, the mail app takes the challenge that the server sends and passes it on as-is to the OS authenticator API. The OS calls are the same that the browser does, as documented under [Auth](#auth-1) above. The mail app then passes on the result as-is with base64 encoding to the server as SASL response.
+
+## Re-login
+
+The passkey authentication requires explicit approval from the end user. The authenticator will typically ask for a fingerprint, FaceID, or the unlock method for the phone. We obviously cannot ask that for every IMAP connection. So, there needs to be a way to re-login to the same IMAP server and account, after the passkey login worked.
+
+We have multiple ways to achieve that.
+
+### Rememberme
+
+1. We ask the IMAP server for a token, using a new IMAP command:
+```
+C: 24 REMEMBERME
+S: 24 OK [TOKEN] 66757657658576476
+...
+C: 99 BYE
+```
+
+2. During the above exchange, the server generated a string which it will accept as login. This may be a random string that it saved in a database, or it may be a JWT token or other token that contains the username and is signed with the server's key, or it may be an app password that is generated via a REST API to the site's OAuth2 server.
+3. The mail app stores that token in its own password manager (instead of a password), for that user account.
+
+4. The mail app needs to open a new IMAP connection, either to open multiple IMAP connections, or to re-connect after a network drop, or to re-login the next day. We use the token that the server gave us to re-login:
+
+```
+S: * OK ACME IMAP Server v1.23 is ready
+C: 22 CAPABILITIES
+S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY AUTH=REMEMBERME
+C: 23 AUTHENTICATE REMEMEBERME 66757657658576476
+S: 23 OK AUTHENTICATE completed
+```
+
+5. The server validates the token, depending on the method chosen in step 2: either by checking the token in the database, or by verifying the signature on the JWT token or other token, or by checking the app password with the site's OAuth2 server. If valid, the user is logged in.
+
+## TLS Token Binding
+
+* [Wikipedia](https://en.wikipedia.org/wiki/Token_Binding)
+* [RFC 8471](https://datatracker.ietf.org/doc/rfc8471/)
+* TODO I am not sure that I understood TLS Token Binding correctly.
+* TODO Is this implemented by TLS libraries? Are the APIs exposed by the common language libs?
+
+1. The mail app creates a private and public key and stores them in its password manager.
+2. The mail app sends the public key to the IMAP server using a new IMAP command for TLS Token Binding:
+```
+C: 24 TLSTOKENBINDING
+S: 24 OK [TOKEN] EAB78656756756757565675756
+...
+C: 99 BYE
+```
+2. The server stores the public key for this user account.
+4. The mail app needs to open a new IMAP connection. It uses the private key to sign that request:
+```
+S: * OK ACME IMAP Server v1.23 is ready
+C: 22 CAPABILITIES
+S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY AUTH=TLSTOKENBINDING
+C: 23 AUTHENTICATE TLSTOKENBINDING EAB78656756756757565675756
+S: 23 OK AUTHENTICATE completed
+```
+
+5. The server validates the token, using its TLS library, by checking that the signature is done with the public key stored by the server for this user account. If valid, the user is logged in.
