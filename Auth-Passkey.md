@@ -30,6 +30,7 @@
 
 The browser calls the following OS native functions of the authenticator to respond to get() and create(). The browser essentially simply passes on the information from the webpage to the authenticator, and back.
 
+* [FIDO2 API spec](https://fidoalliance.org/specs/fido-v2.0-ps-20190130/fido-client-to-authenticator-protocol-v2.0-ps-20190130.html)
 * [Firefox-internal API](https://searchfox.org/mozilla-central/source/dom/webauthn/nsIWebAuthnService.idl#43)
 
 ## Signup
