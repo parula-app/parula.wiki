@@ -47,6 +47,8 @@ The browser calls the following OS native functions of the authenticator to resp
   * MacOS [`createCredentialAssertionRequestWithChallenge`](https://searchfox.org/mozilla-central/source/dom/webauthn/MacOSWebAuthnService.mm#1028)
   * Android [`WebAuthnTokenManager::WebAuthnGetAssertion`](https://searchfox.org/mozilla-central/source/dom/webauthn/AndroidWebAuthnService.cpp#319)
 
+We should build a library around those calls. It would also allow other authenticators to be used, depending on user choice of authenticator software.
+
 # SASL
 
 Initial login to IMAP using the SASL `passkey` mechanism proposed here.
