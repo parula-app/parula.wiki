@@ -101,6 +101,10 @@ S: 23 OK AUTHENTICATE completed
 
 5. The server validates the token, depending on the method chosen in step 2: either by checking the token in the database, or by verifying the signature on the JWT token or other token, or by checking the app password with the site's OAuth2 server. If valid, the user is logged in.
 
+### TLS Exported Authentication
+
+* [RFC 9261](https://www.rfc-editor.org/rfc/rfc9261.html)
+
 ### TLS Token Binding
 
 * [Wikipedia](https://en.wikipedia.org/wiki/Token_Binding)
