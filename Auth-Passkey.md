@@ -26,9 +26,6 @@
 9. The webpage returns the response as-is to the server using a site-specific API
 10. The site compares the signature and challenge with the challenge and public key it sent in step 4. If the signature is correct, this proves that the user was in possession of the private key, and he is authenticated.
 
-## Web API for site auth and setup pages
-
-
 ## What the passkey function parameters contain
 
 The contents of create() and get() parameters can simply passed on by the site from the server to the browser and back, but they contain:
