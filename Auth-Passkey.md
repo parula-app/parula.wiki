@@ -53,7 +53,7 @@ We should build a library around those calls. It would also allow other authenti
 
 Initial login to IMAP using the SASL `passkey` mechanism proposed here.
 
-Signup and passkey creation happens at the normal web frontend of the site. We assume that the browser will use the same authenticator (OS functions) as the mail app.
+Signup and passkey creation happens at the normal web frontend of the site. We assume that the browser will use the same authenticator (OS functions) as the mail app. Login to IMAP in the mail app happens only using passkeys, without web browser.
 
 ## Initial Auth using Passkey
 
