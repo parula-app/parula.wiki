@@ -61,7 +61,7 @@ Signup and passkey creation happens at the normal web frontend of the site. We a
 2. Mail app opens connection to IMAP server and starts login using the SASL `passkey` mechanism:
 ```
 S: * OK ACME IMAP Server v1.23 is ready
-C: 22 CAPABILITIES
+C: 22 CAPABILITY
 S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY AUTH=REMEMBERME
 C: 23 AUTHENTICATE PASSKEY you@example.com
 S: AEC6576576557=== (passkey challenge)
@@ -93,7 +93,7 @@ C: 99 BYE
 
 ```
 S: * OK ACME IMAP Server v1.23 is ready
-C: 22 CAPABILITIES
+C: 22 CAPABILITY
 S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY AUTH=REMEMBERME
 C: 23 AUTHENTICATE REMEMEBERME 66757657658576476
 S: 23 OK AUTHENTICATE completed
@@ -124,7 +124,7 @@ C: 99 BYE
 4. The mail app needs to open a new IMAP connection. It uses the private key to sign that request:
 ```
 S: * OK ACME IMAP Server v1.23 is ready
-C: 22 CAPABILITIES
+C: 22 CAPABILITY
 S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY AUTH=TLSTOKENBINDING
 C: 23 AUTHENTICATE TLSTOKENBINDING EAB78656756756757565675756
 S: 23 OK AUTHENTICATE completed
