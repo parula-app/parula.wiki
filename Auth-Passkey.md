@@ -31,6 +31,10 @@
 The browser calls the following OS native functions of the authenticator to respond to get() and create(). The browser essentially simply passes on the information from the webpage to the authenticator, and back.
 
 * [credentials.create()](https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/create) with [Creation parameters](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions)
+  * Windows [`WebAuthNAuthenticatorMakeCredential`](https://searchfox.org/mozilla-central/source/dom/webauthn/WinWebAuthnService.cpp#559)
   * MacOS [`createCredentialRegistrationRequestWithChallenge`](https://searchfox.org/mozilla-central/source/dom/webauthn/MacOSWebAuthnService.mm#704)
+  * Android [`WebAuthnTokenManager::WebAuthnMakeCredential()`](https://searchfox.org/mozilla-central/source/dom/webauthn/AndroidWebAuthnService.cpp#201)
 * [credentials.get()](https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/get) with [Request parameters](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions)
-  * MacOS [`createCredentialAssertionRequestWithChallenge`](https://searchfox.org/mozilla-central/source/dom/webauthn/MacOSWebAuthnService.mm#1028) 
+  * Windows [`WebAuthNAuthenticatorGetAssertion`](https://searchfox.org/mozilla-central/source/dom/webauthn/WinWebAuthnService.cpp#818)
+  * MacOS [`createCredentialAssertionRequestWithChallenge`](https://searchfox.org/mozilla-central/source/dom/webauthn/MacOSWebAuthnService.mm#1028)
+  * Android [`WebAuthnTokenManager::WebAuthnGetAssertion`](https://searchfox.org/mozilla-central/source/dom/webauthn/AndroidWebAuthnService.cpp#319)
