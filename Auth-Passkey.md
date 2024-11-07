@@ -1,6 +1,6 @@
 # Browser
 
-## Signup / creation
+## Signup
 
 * [Registering a new user / passkey](https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API#creating_a_key_pair_and_registering_a_user) uses [credentials.create()](https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/create)
 
@@ -30,10 +30,17 @@
 
 The browser calls the following OS native functions of the authenticator to respond to get() and create(). The browser essentially simply passes on the information from the webpage to the authenticator, and back.
 
+* [Firefox-internal API](https://searchfox.org/mozilla-central/source/dom/webauthn/nsIWebAuthnService.idl#43)
+
+## Signup
+
 * [credentials.create()](https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/create) with [Creation parameters](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions)
   * Windows [`WebAuthNAuthenticatorMakeCredential`](https://searchfox.org/mozilla-central/source/dom/webauthn/WinWebAuthnService.cpp#559)
   * MacOS [`createCredentialRegistrationRequestWithChallenge`](https://searchfox.org/mozilla-central/source/dom/webauthn/MacOSWebAuthnService.mm#704)
   * Android [`WebAuthnTokenManager::WebAuthnMakeCredential()`](https://searchfox.org/mozilla-central/source/dom/webauthn/AndroidWebAuthnService.cpp#201)
+
+## Auth
+
 * [credentials.get()](https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/get) with [Request parameters](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions)
   * Windows [`WebAuthNAuthenticatorGetAssertion`](https://searchfox.org/mozilla-central/source/dom/webauthn/WinWebAuthnService.cpp#818)
   * MacOS [`createCredentialAssertionRequestWithChallenge`](https://searchfox.org/mozilla-central/source/dom/webauthn/MacOSWebAuthnService.mm#1028)
