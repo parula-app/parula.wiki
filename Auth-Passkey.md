@@ -26,8 +26,9 @@
 9. The webpage returns the response as-is to the server using a site-specific API
 10. The site compares the signature and challenge with the challenge and public key it sent in step 4. If the signature is correct, this proves that the user was in possession of the private key, and he is authenticated.
 
-## What the passkey function parameters contain
+# OS authenticator API
 
-The contents of create() and get() parameters can simply passed on by the site from the server to the browser and back, but they contain:
-* [Creation](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions)
-* [Request](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions)
+The browser calls the following OS native functions of the authenticator to respond to get() and create(). The browser essentially simply passes on the information from the webpage to the authenticator, and back.
+
+* [credentials.create()](https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/create) with [Creation parameters](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions)
+* [credentials.get()](https://developer.mozilla.org/en-US/docs/Web/API/CredentialsContainer/get) with [Request parameters](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialRequestOptions)
