@@ -72,7 +72,7 @@ S: 23 OK AUTHENTICATE completed
 
 The passkey authentication requires explicit approval from the end user. The authenticator will typically ask for a fingerprint, FaceID, or the unlock method for the phone. We obviously cannot ask that for every IMAP connection. So, there needs to be a way to re-login to the same IMAP server and account, after the passkey login worked.
 
-We have multiple ways to achieve that.
+We have multiple ways to achieve that. We should pick the best and standardize that.
 
 ### Rememberme
 
@@ -99,7 +99,7 @@ S: 23 OK AUTHENTICATE completed
 
 5. The server validates the token, depending on the method chosen in step 2: either by checking the token in the database, or by verifying the signature on the JWT token or other token, or by checking the app password with the site's OAuth2 server. If valid, the user is logged in.
 
-## TLS Token Binding
+### TLS Token Binding
 
 * [Wikipedia](https://en.wikipedia.org/wiki/Token_Binding)
 * [RFC 8471](https://datatracker.ietf.org/doc/rfc8471/)
