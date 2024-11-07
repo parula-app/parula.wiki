@@ -46,3 +46,23 @@ The browser calls the following OS native functions of the authenticator to resp
   * Windows [`WebAuthNAuthenticatorGetAssertion`](https://searchfox.org/mozilla-central/source/dom/webauthn/WinWebAuthnService.cpp#818)
   * MacOS [`createCredentialAssertionRequestWithChallenge`](https://searchfox.org/mozilla-central/source/dom/webauthn/MacOSWebAuthnService.mm#1028)
   * Android [`WebAuthnTokenManager::WebAuthnGetAssertion`](https://searchfox.org/mozilla-central/source/dom/webauthn/AndroidWebAuthnService.cpp#319)
+
+# SASL
+
+Initial login to IMAP using the SASL `passkey` mechanism proposed here.
+
+Signup and passkey creation happens at the normal web frontend of the site. We assume that the browser will use the same authenticator (OS functions) as the mail app.
+
+## Initial Auth using Passkey
+
+1. The mail app has the IMAP server and username configured. We assume that username == email address.
+2. Mail app opens connection to IMAP server and starts login using the SASL `passkey` mechanism:
+```
+C: 22 CAPABILITIES
+S: 22 CAPABILITY IMAP4 IMAP4rev1 IMAP4rev2 AUTH=PASSKEY
+C: 23 AUTHENTICATE PASSKEY you@example.com
+S: AEC6576576557=== (passkey challenge)
+C: EAB675757GJvYgB== (passkey response)
+S: 23 OK AUTHENTICATE completed
+```
+3. During the SASL exchange, the mail app takes the challenge that the server sends and passes it on as-is to the OS authenticator API. The OS calls are the same that the browser does, as documented under [Auth](#auth-1) above. The mail app then passes on the result as-is with base64 encoding to the server as SASL response.
