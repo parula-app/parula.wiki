@@ -72,7 +72,6 @@ We will use JPC for IPC/RPC and crossing the process border.
     then we are also slow, because of the amount of data sent, but not actually
     needed.
 * Getting JPC (IPC/RPC) right is hard.
-* JPC is not finished yet.
 
 # Expose protocol libs (Option 2)
 
