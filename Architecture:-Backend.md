@@ -1,4 +1,4 @@
-We chose option JPC 2.1
+We chose option [JPC 2.1](#jpc-option-21)
 
 # Backend Architecture
 
