@@ -114,7 +114,7 @@ are in different processes.
 
 ### JPC (Option 2.1)
 
-We use JPC to expose the backend functions to logic.
+We use [JPC](https://github.com/mustang-im/mustang/tree/master/lib) to expose the backend functions to logic.
 
 #### Advantages
 * We control how it works. We can inspect it easily, and we can tune it.
@@ -124,7 +124,6 @@ We use JPC to expose the backend functions to logic.
 
 #### Disavantages
 * We have to write it, test it, ensure that it works well.
-* JPC is not finished yet.
 
 ### Electron remote (Option 2.2)
 
