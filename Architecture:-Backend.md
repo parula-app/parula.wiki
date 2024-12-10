@@ -1,3 +1,5 @@
+We chose option JPC 2.1
+
 # Backend Architecture
 
 The Mustang frontend is running in a browser context, using HTML, CSS,
