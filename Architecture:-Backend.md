@@ -103,7 +103,7 @@ Collections do not appear in the "backend" code at all.
   "logic" code anyways. Makes it far more consistent.
 
 ## Disadvantages
-* Mails need to cross the process boundary twice: Once read (IMAP fetch) and once write (database write). But only during first fetch, not when only reading them.
+* Mails need to cross the process boundary twice: Once read (IMAP fetch) and once write (database write). But only during first fetch.
 
 ## Subvariants
 
