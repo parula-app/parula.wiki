@@ -118,7 +118,7 @@ We use [JPC](https://github.com/mustang-im/mustang/tree/master/lib) to expose th
 #### Advantages
 * We control how it works. We can inspect it easily, and we can tune it.
 * It's based on WebSockets and can therefore work with multiple architectures.
-  The frontend can be Electron with Chrome, Cordova, Firefox runner, or even a generic web
+* The frontend can be Electron with Chrome, Cordova, Firefox runner, or even a generic web
   browser.
 
 #### Disavantages
