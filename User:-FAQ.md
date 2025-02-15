@@ -4,15 +4,15 @@
 
 ### Catch-all email addresses
 
-If you have an email address where you can make up parts of it, and your server supports that, you can configure that. For example, if you anything@example.com arrives in your mailbox, you can configure `*@example.com` as email address in your identity. (This is not recommended, because you will catch **a lot, lot, lot** of spam.) Or, for example, GMail supports yourname+anything@gmail.com works, so you can `configure yourname+*@gmail.com` as email address in a second, additional identity for that account.
+If you have an email address where you can make up parts of it, and your server supports that, you can configure that. For example, if you have yourname@gmail.com, then GMail supports yourname+anything@gmail.com, and it should arrive in your inbox just the same. If you have such a special address, you can configure a second, additional identity for that account with `yourname+*@gmail.com` as email address. The `*` stands for "put anything you want here".
 
-Now, when you send a new email, the identity selector will change into a text field, and you can write whatever you want in place of the `*` in your email address.
+Now, when you send a new email, the identity selector will change into a text field, and you can put anything - e.g. the name of the recipient - in place of the `*` in your email address.
 
 Likewise, when you reply to an email that was sent to your email address `yourname+postoffice@gmail.com`, this email address will be recognized, and automatically used as From address in the reply. This ensures that you reply with the same email address that the sender knows of you.
 
 This feature allows you to make up an email address for each recipient. This allows you to track what companies do with your email address. When somebody or a company leaks your email address, e.g. because they were hacked, and you are being spammed, you can simply stop only that one address.
 
-Before you use that feature, make sure that your server supports it and that you can actually recieve emails on that email address. Please do not make up email addresses that don't work.
+Before you use that feature, make sure that your server supports it and that you can actually recieve emails on that email address. Please do not make up email addresses that don't work. Also note that anything@example.com is probably not a good idea, because you will catch **a lot, lot, lot** of spam.
 
 # Calendar
 
