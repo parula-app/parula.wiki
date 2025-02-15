@@ -8,7 +8,7 @@ If you have an email address where you can make up parts of it, and your server 
 
 Now, when you send a new email, the identity selector will change into a text field, and you can put anything - e.g. the name of the recipient - in place of the `*` in your email address.
 
-Likewise, when you reply to an email that was sent to your email address `yourname+postoffice@gmail.com`, this email address will be recognized, and automatically used as From address in the reply. This ensures that you reply with the same email address that the sender knows of you.
+Likewise, when you reply to an email that was sent to your email address yourname+postoffice@gmail.com, this email address will be recognized, and automatically used as From address in the reply. This ensures that you reply with the same email address that the sender knows of you.
 
 This feature allows you to make up an email address for each recipient. This allows you to track what companies do with your email address. When somebody or a company leaks your email address, e.g. because they were hacked, and you are being spammed, you can simply stop only that one address.
 
