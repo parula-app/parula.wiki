@@ -1,6 +1,6 @@
 If we implement a completely new feature, e.g. Calendar Invitations or PGP Encryption, here's how we proceed, from a high level point of view. Please follow the steps in order, because earlier steps inform the later steps. If we skip steps, we will make unfortunate engineering decisions that will be very hard to revise later.
 
-We follow these steps per feature, not for the entire app at once (Agile). We work together on these. Everybody can give input at every step. *1
+We follow these steps per feature, not for the entire app at once (Agile). We work together on these. Everybody can give input at every step.
 
 # User needs
 
@@ -54,8 +54,6 @@ Who: UX and Development
 # Implementation
 
 Who: Development
-
-(*1 only development, no input from other parties)
 
 1. Core logic
 2. Protocol
