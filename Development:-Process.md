@@ -4,7 +4,7 @@ We follow these steps per feature, not for the entire app at once (Agile). We wo
 
 # User needs
 
-Who: UX, listening also to Development
+Who: UX, input from Development
 
 * Why does the user want this feature? What is his goal?
 * What information does the user need to accomplish the goal? What do we need to show to him?
@@ -24,7 +24,7 @@ Who: Development
 
 ## User flow
 
-Who: UX, listening also to Development
+Who: UX, input from Development
 
 Create a user flow:
 * Where does the information and the controls fit most naturally into the existing application concepts and UI?
