@@ -1,4 +1,4 @@
-If we implement a completely new feature, e.g. Calendar Invitations or PGP Encryption, here's how we proceed, from a high level point of view. Please follow the steps in order, because earlier steps inform the later steps. By skipping steps, we will make engineering decisions that will be very hard to revise.
+If we implement a completely new feature, e.g. Calendar Invitations or PGP Encryption, here's how we proceed, from a high level point of view. Please follow the steps in order, because earlier steps inform the later steps. If we skip steps, we will make unfortunate engineering decisions that will be very hard to revise later.
 
 We follow these steps per feature, not for the entire app at once (Agile). We work together on these.
 
