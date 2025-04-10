@@ -7,7 +7,7 @@ We follow these steps per feature, not for the entire app at once (Agile). We wo
 * Why does the user want this feature? What is his goal?
 * What information does the user need to accomplish the goal? What do we need to show to him?
 * What controls does the user need to direct the feature and adapt it to his circumstances? In which ways does he need to direct the app?
-* Which parts of that (information and controls, previous 2 points) are inherently needed by typical use cases? Which parts will every user understand? Which parts are needed only by special circumstances or very advanced users?
+* Which parts of this information and controls (previous 2 points) are inherently needed by typical use cases? Which parts will every user understand? Which parts are needed only by special circumstances or very advanced users?
 
 # Concept
 
