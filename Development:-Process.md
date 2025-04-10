@@ -64,10 +64,11 @@ Who: Development
 
 Who: All
 
-* Let other team members try it out. Receive feedback, openly listen to it, adapt to it.
-* Iterate through previous steps, where feedback shows that it's not right yet.
-* Show to a few external users or testers, get their feedback, adapt.
-* Dev: Set up integration tests with servers, third party apps etc. (Where possible)
+1. Let other team members try it out. Receive feedback, openly listen to it, adapt to it.
+2. QA
+3. Iterate through previous steps, where feedback shows that it's not right yet.
+4. Show to a few external users or testers, get their feedback, adapt.
+5. Development: Set up integration tests with servers, third party apps etc. (Where possible)
 
 # Done
 
