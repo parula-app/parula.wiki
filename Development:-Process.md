@@ -45,7 +45,7 @@ Who: Development
 Who: UX and Development
 
 * UX and dev: Should it be exposed during setup, in preferences, in contacts, or in the normal UI?
-* UX: Makes mockups
+* UX and UI Designer: Makes mockups
 * Dev: Creates the UI controls, in the actual app, based on the mockups
 * Dev: Style it using CSS
 * Polish - Developer together with UX and UI Designer
