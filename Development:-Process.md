@@ -11,12 +11,13 @@ We follow these steps per feature, not for the entire app at once (Agile). We wo
 
 # Concept
 
-## Object model: Classes, functions, relations
-* Which inherent concepts and objects exist? E.g. email account, email, invitation, calendar event, calendar. Can we make a new class for this new feature?
-* Avoid overloading functions for your new feature to existing core objects - they existed fine without it so far, so your new function is likely not needed for the core object.
+## Object model
+* Classes, properties, functions, relations
+* Which inherent concepts and objects exist? E.g. email account, email, invitation, calendar event, calendar. Which classes do we make for this new feature? Are they subclasses (e.g. `EMailProcessor`) or entirely new concepts?
+* Avoid adding functions to existing core objects (e.g. `EMail`, `Event` or `Account`) for your new feature. Those core objects existed fine without it so far, so your new function is likely not needed for the core object. If we add every feature to the core objects, they will become unmaintainable. OTOH, adding functions on core objects *does* make sense, if the function is useful in a generic way, entirely independent of your feature.
 
 ## User flow
-* Create a user flow, i.e. where does the information and the controls fit most naturally into the existing application?
+* Create a user flow, i.e. where does the information and the controls fit most naturally into the existing application concepts and UI?
 * Which parts can be done automatically by the application, without bothering the user? If the user would have to gather the information, can the application help him with that and automate it?
 * Which parts are user choices and preferences?
 
