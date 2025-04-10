@@ -1,10 +1,10 @@
 If we implement a completely new feature, e.g. Calendar Invitations or PGP Encryption, here's how we proceed, from a high level point of view. Please follow the steps in order, because earlier steps inform the later steps. If we skip steps, we will make unfortunate engineering decisions that will be very hard to revise later.
 
-We follow these steps per feature, not for the entire app at once (Agile). We work together on these.
+We follow these steps per feature, not for the entire app at once (Agile). We work together on these. Everybody can give input at every step.
 
 # User needs
 
-Who: UX, input from Target Users and Development
+Who: UX, input from Target Users
 
 * Why does the user want this feature? What is his goal?
 * What information does the user need to accomplish the goal? What do we need to show to him?
@@ -24,7 +24,7 @@ Who: Development
 
 ## User flow
 
-Who: UX, input from Target Users and Development
+Who: UX, input from Development
 
 Create a user flow:
 * Where does the information and the controls fit most naturally into the existing application concepts and UI?
