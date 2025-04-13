@@ -13,15 +13,6 @@ Who: UX, input from Target Users
 
 # Concept
 
-## Object model
-
-Who: Development
-
-* Classes, properties, functions, relations
-* Which inherent concepts and objects exist? How do they interact with each other and the existing core objects?
-* Which classes do we make for this new feature? Are they subclasses (e.g. `EMailProcessor`) or entirely new concepts?
-* Avoid adding functions to existing core objects (e.g. `EMail`, `Event` or `Account`) for your new feature. Those core objects existed fine without it so far, so your new function is likely not needed for the core object. If we add every new feature to the core objects, they will become unmaintainable over the coming years. OTOH, adding functions on core objects does make sense, if the function is useful in a generic way and inherently about that core concept, entirely independent of your feature.
-
 ## User flow
 
 Who: UX, input from Development
@@ -31,6 +22,15 @@ Create a user flow:
 * What happens when?
 * Which parts can be done automatically by the application, without bothering the user? If the user would have to gather the information, can the application help him with that and automate it?
 * Which parts are user choices and preferences?
+
+## Object model
+
+Who: Development
+
+* Classes, properties, functions, relations
+* Which inherent concepts and objects exist? How do they interact with each other and the existing core objects?
+* Which classes do we make for this new feature? Are they subclasses (e.g. `EMailProcessor`) or entirely new concepts?
+* Avoid adding functions to existing core objects (e.g. `EMail`, `Event` or `Account`) for your new feature. Those core objects existed fine without it so far, so your new function is likely not needed for the core object. If we add every new feature to the core objects, they will become unmaintainable over the coming years. OTOH, adding functions on core objects does make sense, if the function is useful in a generic way and inherently about that core concept, entirely independent of your feature.
 
 # API
 
