@@ -92,11 +92,13 @@ In the third party app:
 13. -> The third-party app should send an email with the Accepted participation status
 
 In Mustang:
+
 14. Check the inbox
 15. Check the calendar event that you created
 16. -> The participant should show as "Confirmed"
 
 In the third-party app:
+
 17. Change the invitation to Tentative, either:
 17.a. ... in the email invitation
 17.b. ... in the calendar event
@@ -105,9 +107,12 @@ In the third-party app:
 20. -> The third-party app should send an email with the changed participation status
 
 In Mustang:
+
 21. Check the inbox
 22. Check the calendar event that you created
 23. -> The participant should show as "Tentative"
+
+Other status:
 
 24. Repeat steps 17 to 23 with status "Declined"
 25. -> Instead of Step 19: The event disappeared from the calendar
