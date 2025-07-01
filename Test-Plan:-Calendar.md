@@ -81,6 +81,7 @@ In Mustang:
 5. [Send]
 
 In the third party app:
+
 6. Check your second email address using a third-party application
 7. -> You should see the time, title, location, URL and description
 8. -> Ideally you see the bold formatting in the description. Possibly, you see only the plaintext version.
