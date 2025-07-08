@@ -8,9 +8,9 @@ The UI (what you see on the screen, and the ways you can interact with it, inclu
 * Process: Frontend process
 * Language: TypeScript
 
-The logic code makes absolutely no assumptions about the UI, neither about its feature set, nor whether it's a GUI or even a commandline application - the logic code is independent of all that. The logic also also has no access to the UI at all. We put as much application code into the logic as possible, without violating the above rules.
+The logic is build using object orientation, in pure OO classes that encapsulate the data and the operations that modify the data or give higher level analysis based on the data. This is the "Model" in Smalltalk MVC.
 
-The logic is build using object orientation, in classes that encapsulate the data and the operations that modify the data or give higher level analysis based on the data. This is the "Model" in Smalltalk MVC.
+The logic code makes absolutely no assumptions about the UI, neither about its feature set, nor whether it's a GUI or even a commandline application - the logic code is independent of all that. The logic also also has no access to the UI at all. We put as much application code into the logic as possible, without violating the above rules.
 
 Each class creates an API on its own, and the class must not assume anything about how other classes are implemented, other than the inherent and documented API. Different classes are *not* tightly coupled, but each class is a castle on its own. The API of each class must make sense from a high level point of view: If you draw a UML diagramm of all concepts that exist in your app, and the properties and functions of each concept, then each concept should map to a class, and the properties and functions must work how you would expect them to from a high level point of view, without knowing about the intrecacies of the app. Public API functions and properties should *not* be adapted to your current engineering need, but what inherently makes sense and what an new developer would expect. Implementation details are encapsulated within a single class - and even there, they should be kept logic and obvious.
 
