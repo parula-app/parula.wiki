@@ -34,7 +34,7 @@ All logic objects are observable, i.e. it allows callers to "subscribe" to chang
 
 ## Logic Observable
 
-Logic objects inherit from our `Observable` class, which implements the `subscribe()` API to register subscribers and `notifyObservers()` to call the subscribers. We also have very helpful TypeScript decorators `@notifyChangedProperty` for class properties and `@notifyChangedAccessor` for class setters, which automatically call `notifyObservers()` whenever the decorated property is changed. So:
+Logic objects inherit from our [`Observable`](https://github.com/mustang-im/mustang/blob/master/app/logic/util/Observable.ts) class, which implements the [`subscribe()`](https://svelte.dev/docs/svelte/stores#Store-contract) API to register subscribers and `notifyObservers()` to call the subscribers. We also have very helpful TypeScript decorators `@notifyChangedProperty` for class properties and `@notifyChangedAccessor` for class setters, which automatically call `notifyObservers()` whenever the decorated property is changed. So:
 ```
 class Car extends Observable {
   @notifyChangedProperty
