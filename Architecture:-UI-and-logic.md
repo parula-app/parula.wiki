@@ -26,13 +26,14 @@ All logic objects are observable, i.e. it allows callers to "subscribe" to chang
 
 ## Logic Observable
 
-Logic objects inherit from our `Observable` class, which implements the `subscribe()` API and offers `notifyObservers()`. We also have TypeScript decorators `@notifyChangedProperty` for class properties and `@notifyChangedAccessor` for class setters, which automatically call `notifyObservers()` whenever the decorated property is changed. So:
+Logic objects inherit from our `Observable` class, which implements the `subscribe()` API to register subscribers and `notifyObservers()` to call the subscribers. We also have very helpful TypeScript decorators `@notifyChangedProperty` for class properties and `@notifyChangedAccessor` for class setters, which automatically call `notifyObservers()` whenever the decorated property is changed. So:
 ```
 class Car extends Observable {
   @notifyChangedProperty
   passengers: number = 0;
 }
 let car = new Car();
+// ...
 car.passengers++; // calls observers
 ```
 will automatically call observers and cause the UI to update.
@@ -57,7 +58,7 @@ The same works in reactive statements in the code section of a Svelte component:
 ```
 $: showNew = $folder.totalNewMessages > 3;
 ```
-Because of the `$`, Svelte subscribes to `folder`, and once `folder` changes, this entire line will be re-evaluated and `showNew` will be true whenever there are more than 3 new messages in this folder. No other code is needed to keep it up to date. You can then use this in the UI:
+Because of the `$`, Svelte subscribes to `folder`, and once `folder` changes, this entire line will be re-evaluated and `showNew` will be true whenever there are more than 3 new messages in this folder. You can then use this in the UI:
 ```
 {#if showNew}
   <hbox>You have {$folder.totalNewMessages} new messages</hbox>
