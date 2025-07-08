@@ -18,7 +18,7 @@ Each class creates an API on its own, and the class must not assume anything abo
 
 * Code: [app/frontend/](https://github.com/mustang-im/mustang/tree/master/app/frontend)
 * Process: Frontend process
-* Language: [Svelte](https://svelte.dev/tutorial/), TypeScript, HTML and CSS
+* Language: [Svelte](https://svelte.dev/tutorial/), TypeScript, HTML/CSS
 
 The UI (also called frontend) draws information on the screen, in a way that's most comfortable to the end user. It also handles the user input.
 
