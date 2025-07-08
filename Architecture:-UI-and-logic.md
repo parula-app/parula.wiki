@@ -23,7 +23,8 @@ The UI is deliberately only a thin code layer on top of the logic. The UI code o
 # Observers
 
 All logic objects are observable, i.e. it allows callers to "subscribe" to changes, and call the subscribers when it changes. Subscribers can be any other object.
-### Logic Observable
+
+## Logic Observable
 
 Logic objects inherit from our `Observable` class, which implements the `subscribe()` API and offers `notifyObservers()`. We also have TypeScript decorators `@notifyChangedProperty` for class properties and `@notifyChangedAccessor` for class setters, which automatically call `notifyObservers()` whenever the decorated property is changed. So:
 ```
