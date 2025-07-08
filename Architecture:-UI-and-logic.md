@@ -33,7 +33,7 @@ class Car extends Observable {
   passengers: number = 0;
 }
 let car = new Car();
-// ...
+...
 car.passengers++; // calls observers
 ```
 will automatically call observers and cause the UI to update.
