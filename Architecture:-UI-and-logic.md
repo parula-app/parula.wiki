@@ -47,11 +47,11 @@ When the logic object has been called by the UI input handler, it makes the nece
 
 ## Svelte subscriptions
 
-Svelte has a built-in feature for subscribing. E.g. in the HTML section, you can write:
+Svelte has a built-in feature for subscribing. E.g. in the HTML section of a Svelte component, you can write:
 ```
 <hbox>Subject: {$email.subject}</hbox>
 ```
-In this example, obviously, Svelte will call `email.subject` and insert the value into the DOM. Additionally, the `$` above causes Svelte to call `email.subscribe()` (the subscriber API which our `Observable` base class and all our logic objects implement) and subscribe to changes in the `email` object. Once the `email` logic object notifies the subscribers, Svelte will re-evaluate the above expression and retrieve the latest `email.subject` again and update the DOM.
+In this example, obviously, Svelte will call `email.subject` and insert the value into the DOM. Additionally, the `$` causes Svelte to call `email.subscribe()` (see above) and subscribe to changes in the `email` object. Once the `email` logic object notifies the subscribers, Svelte will re-evaluate the above expression and retrieve the latest `email.subject` again and update the DOM.
 
 The same works in reactive statements in the code section of a Svelte component:
 ```
