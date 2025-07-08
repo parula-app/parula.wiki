@@ -20,11 +20,11 @@ Each class creates an API on its own, and the class must not assume anything abo
 * Process: Frontend process
 * Language: [Svelte](https://svelte.dev/tutorial/) and TypeScript
 
-The UI (also called frontend) draws information on the screen, in a way that's most comfortable to the end user. (The "View" in Smalltalk MVC.) It also handles the user input.
+The UI (also called frontend) draws information on the screen, in a way that's most comfortable to the end user. It also handles the user input.
 
 The UI also handles user input. That is typically in the form of event handlers. They simply call logic functions to do the actual work - a lot of the input code is a only 1 or 2 lines of code, merely calling the right logic function. This way, the UI modifies the logic object. Essentially, the user input handling only figures our which object the user wanted to maninpulate, and which action the user wanted to do, and then calls the appropriate logic function.
 
-(Smalltalk MVC concepts, the user input handling is the "Controller". But note that other frameworks use the word "controller" to mean something entirely different, so please don't confuse those concepts.)
+(Smalltalk MVC concepts, code that displays data on the screen for the user to *read* is the "View", and the user input handling, allowing the user to *change* the data, is the "Controller". But beware that other frameworks use the word "controller" to mean something entirely different, so please don't confuse those concepts.)
 
 The UI is deliberately only a thin code layer on top of the logic. The UI code only determines which object the user chose, and then calls the appropriate logic function on that object, e.g. `targetFolder.copy(email)` (which is almost exactly the logic function call that our UI makes when you copy an email to another folder). The UI code must not contain domain specific knowledge or code, nor complicated orcestration to get the logic into a certain state. If you find that there is lots of complicated code in the UI, then rewrite the code to make high-level functions in logic, and then simply call them from the UI.
 
