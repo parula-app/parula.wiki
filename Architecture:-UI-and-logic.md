@@ -50,9 +50,7 @@ Any Svelte `<hbox>{$car.passengers} passengers</hbox>` will automatically be upd
 
 ## UI subscribes
 
-When the UI displays an object, it "subscribes" to the corresponding logic object that it displays. If the properties of the logic object change, the logic object notifies the subscribers, and the UI can update itself. All this is parf of the "View" in Smalltalk MVC.
-
-When the logic object has been called by the UI input handler, it makes the necessary internal changes to its own object and calls all subscribers to notify them about the change. The "View" is one of the subscribers and adapts itself to the new state. I.e. the code that handles user input and modifies state doesn't directly update the view, but rather modifies the logic object, which notify the view, which adapts itself. This way, the user input handling ("Controller") and the display ("View") are less coupled. Also, the subscribers enable that the logic code doesn't need to know anything about the UI, nor in fact that there is any UI at all.
+When the UI displays an object, it "subscribes" to the corresponding logic object that it displays. If the properties of the logic object change, e.g. originating from the UI input handler, the logic object makes the necessary internal changes, notifies its subscribers, and the UI can update itself.
 
 ## Svelte subscriptions
 
@@ -73,3 +71,5 @@ Because of the `$`, Svelte subscribes to `folder`, and once `folder` changes, th
 {/if}
 ```
 and the message count will update automatically, and the line will disappear when there are less than 3 new messages. No other code is necessary to keep this up-to-date in the UI.
+
+Notably, the user input handler does not need to do anything to update the UI view.
