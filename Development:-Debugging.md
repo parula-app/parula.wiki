@@ -39,7 +39,7 @@ Get a stack trace of the error, ignore generic functions in it, and see which of
 
 As discussed above, you can let the debugger break at exceptions/errors, or at given points in the code, and check whether the relevant variables have the values that you expect. Look at previous functions in the stack, and their variables. Walk forward and backwards in time, to see where it goes wrong.
 
-## More information
+## Create reproduction
 
 When you cannot reproduce a bug, see whether other users experienced the same bug. Ask the user to get stack traces, log files, and test data.
 
@@ -47,12 +47,13 @@ See which factors might influence the bug:
 
 * Type of account (IMAP, EWS etc.)
 * Server (Office365 or Exchange on-premise, the specific Exchange server version, Dovecot or some strange custom IMAP server)
+* Authentication method and server
 * Operating system
 * Virus check or personal firewall installed,
-* Email where the problem occurrs
+* Email where the problem occurs
 * Umlauts or other international characters
 * Number of folders or size of the folder or email
 
-etc. See what all users who experience the error have in common.
+etc. See what all users who experience the error have in common. Find the factor that triggers the bug.
 
 The goal is that you can reproduce the bug on your machine, so that you can use the other debugging techniques.
