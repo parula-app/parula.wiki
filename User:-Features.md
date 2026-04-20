@@ -5,7 +5,7 @@ Connect all your accounts in one place
 Mail, chat, contacts, calendar, video conference
 
 ## Seemlessly integrated
-Read an email from Fred, click on Meet, and call him, or chat with him, without switching apps and having to find him again.
+Read an email from your contact, click on Meet, and call him, or chat with him, without switching apps and having to find him again.
 
 ## All your data is local and under your control
 Parula keeps your data on your machine. It sends it to others only on your request. Neither your password nor your messages are passing through any Parula cloud server. There is no such thing. Your data stays under your control.
