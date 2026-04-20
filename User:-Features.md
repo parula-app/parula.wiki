@@ -41,6 +41,7 @@ We support 2-factor authentication, if required by your company or provider.
 
 ## Adapts to you
 There are 4 different window layouts to choose from, so that you can work in the way you prefer.
+
 [3 screenshots]
 
 ## Filter action rules
@@ -76,16 +77,17 @@ You can invite people via email or chat. If they are in your company and also us
 * Ring other Parula within your company
 
 ## Screenshare
-Share your screen or just an app. If you share a web app, you can even collaborate directly and interactively.
+Share your screen, or just an app. [If you share a web app, you can even collaborate directly and interactively. - 
+later]
 
 ## Know who you are talking to
-People without video are still visible on the screen, even when the participants list is collapsed. Did somebody join the meeting in stealth mode? Have the peace of mind of knowing who is listening.
+People without video are still visible with their names on the screen, even if they are not talking and the participants list is collapsed. Did somebody join the meeting in stealth mode? Have the peace of mind of knowing who is listening.
 
 ## Your camera is on!
-Very clear visual indication whether your camera or microphone is on. Don't be embarrased by accidently having your camera on.
+Clear animated visual indication when your camera or microphone is on. Don't be embarrased by accidently having your camera on.
 
 ## Digital sovereignty
-The video conference hub can be run entirely by your company, under your control. Cloud is purely optional. Does your current video conference solution allow that?
+The video conference hub can be run entirely by your company, under your control. Cloud is purely optional. Does your current video conference solution allow that, and make it easy?
 
 # Calendar
 
